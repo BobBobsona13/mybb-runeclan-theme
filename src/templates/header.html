@@ -1,0 +1,39 @@
+<div id="container">
+		<a name="top" id="top"></a>
+		<a href="#content" class="rc-skip">Skip to content</a>
+		<div id="header">
+			<div id="logo">
+				<div class="wrapper rc-bar">
+					<ul class="menu top_links">
+						<li><a href="{$mybb->settings['bburl']}/index.php" class="rc-home">Forums</a></li>
+						{$menu_portal}
+						{$menu_search}
+						{$menu_memberlist}
+						{$menu_calendar}
+						<li><a href="{$mybb->settings['bburl']}/misc.php?action=help" class="help">{$lang->toplinks_help}</a></li>
+					</ul>
+					{$quicksearch}
+				</div>
+			</div>
+			<div class="rc-banner">
+				<a href="{$mybb->settings['bburl']}/index.php" class="rc-brand"><img src="{$theme['logo']}" alt="" width="170" height="170" /><span>{$mybb->settings['bbname']}</span></a>
+			</div>
+			<div id="panel">
+				<div class="upper">
+					<div class="wrapper">
+						{$welcomeblock}
+					<!-- </div> in header_welcomeblock_member and header_welcomeblock_guest -->
+				<!-- </div> in header_welcomeblock_member and header_welcomeblock_guest -->
+			</div>
+		</div>
+		<div id="content">
+			<div class="wrapper">
+				{$pm_notice}
+				{$remote_avatar_notice}
+				{$bannedwarning}
+				{$bbclosedwarning}
+				{$modnotice}
+				{$pending_joinrequests}
+				{$awaitingusers}
+				<navigation>
+				<br />

@@ -1,0 +1,583 @@
+/* RuneClan for MyBB, by Beyondchat Team
+   Pictures: replace the files in images/runeclan/slots (same names) and they show up here. */
+@font-face { font-family: Cinzel; src: url(images/runeclan/fonts/cinzel.ttf) format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Mulish; src: url(images/runeclan/fonts/mulish.ttf) format("truetype"); font-weight: 200 1000; font-display: swap; }
+:root {
+	--abyss: #0a1218; --slate: #13222b; --slate-up: #1b303b; --well: #0b151b; --line: #2a404c; --edge: #456070;
+	--bronze: #8a6a2b; --gold: #e6b94f; --gold-lit: #ffe08f; --text: #e9e1cc; --soft: #a6b6b9; --rune: #86d6ec; --bad: #ff9a8f; --good: #7fdc9b;
+	--display: Cinzel, "Trajan Pro", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+	--body: Mulish, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+	color-scheme: dark;
+}
+
+/* ---------- base ---------- */
+html { scroll-behavior: smooth; }
+body { background: var(--abyss); color: var(--text); font: 15px/1.55 var(--body); text-align: left; overflow-x: hidden; }
+#container { min-width: 0; color: var(--text); font: 15px/1.55 var(--body); }
+#container .wrapper { width: min(1240px, 94%); min-width: 0; max-width: none; }
+#container #content { overflow: visible; padding: 22px 0 40px; background: none; }
+a:link, a:visited { color: var(--gold); }
+a:hover, a:active { color: var(--gold-lit); text-decoration: underline; }
+.post_body a:link, .post_body a:visited, .signature a:link, .signature a:visited { color: var(--rune); }
+table { color: var(--text); font-size: 15px; }
+.smalltext { font-size: 13px; }
+.largetext { font-size: 17px; }
+.post_body img, .signature img { max-width: 100%; height: auto; }
+img[src*="default_avatar"] { content: url(images/runeclan/slots/avatar.png); }
+.rc-fold { display: none; }
+::selection { background: #8a6a2b; color: #fff; }
+html *:focus-visible:focus-visible { outline: 2px solid var(--gold-lit); outline-offset: 2px; }
+
+/* ---------- crowns: gold for leaders, silver for moderators, a set gem for donators ----------
+   Put one of these in a user group's Username Style:
+   <span class="rc-crown-gold">{username}</span>   (gold, silver, sapphire, emerald, ruby, diamond)
+   MyBB's own Administrator and Moderator styles are recognised without any change. */
+[class*="rc-crown-"]::before, span[style*=" green"]:not([class]):has(> strong > em)::before, span[style*="CC00CC"]:not([class]):has(> strong)::before { content: ""; display: inline-block; width: 1.3em; height: 1.08em; margin-right: .28em; background: url(images/runeclan/crown-gold.svg) center / contain no-repeat; vertical-align: -.14em; }
+.rc-crown-silver::before, span[style*="CC00CC"]:not([class]):has(> strong)::before { background-image: url(images/runeclan/crown-silver.svg); }
+.rc-crown-sapphire::before { background-image: url(images/runeclan/crown-sapphire.svg); }
+.rc-crown-emerald::before { background-image: url(images/runeclan/crown-emerald.svg); }
+.rc-crown-ruby::before { background-image: url(images/runeclan/crown-ruby.svg); }
+.rc-crown-diamond::before { background-image: url(images/runeclan/crown-diamond.svg); }
+[class*="rc-crown-"] { font-weight: 700; white-space: nowrap; }
+.rc-crown-gold, span[style*=" green"]:not([class]):has(> strong > em) { color: #f7cf62 !important; }
+span[style*=" green"]:not([class]) > strong > em { font-style: normal; }
+.rc-crown-silver, span[style*="CC00CC"]:not([class]):has(> strong) { color: #dbe5ec !important; }
+.rc-crown-sapphire { color: #8fc0ff !important; }
+.rc-crown-emerald { color: #74e39d !important; }
+.rc-crown-ruby { color: #ff9c98 !important; }
+.rc-crown-diamond { color: #d9f4ff !important; }
+
+/* ---------- top bar ---------- */
+#container #logo { position: relative; z-index: 6; padding: 0; border: 0; border-bottom: 2px solid var(--bronze); background: linear-gradient(#1f3743, #0f1d25); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 0 #05090c, 0 6px 14px rgba(0, 0, 0, .5); }
+#logo .rc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; min-height: 54px; }
+#container #logo ul.top_links { display: flex; flex-wrap: wrap; margin: 0 0 0 -14px; font: 700 16px/1.2 var(--display); text-align: left; }
+#container #header #logo ul.menu li { display: flex; margin: 0; }
+#container #header #logo ul.menu li a { display: flex; align-items: center; min-height: 54px; padding: 0 14px; background: none; color: var(--text); text-decoration: none; text-shadow: 0 1px 2px #000; }
+#container #header #logo ul.menu li a:hover { background: linear-gradient(rgba(230, 185, 79, 0), rgba(230, 185, 79, .22)); box-shadow: inset 0 -3px 0 var(--gold); color: var(--gold-lit); }
+#container #search { display: flex; float: none; gap: 6px; margin: 0; padding: 0; border: 0; background: none; }
+#container #search input { margin: 0; border-color: #05090c; }
+#container #search input.button { background: linear-gradient(#486878, #2a4350 48%, #1f3541 52%, #26404d); color: #fff6dd; }
+#container #search input.button:hover { background: linear-gradient(#587b8c, #34515f 48%, #28434f 52%, #304e5c); color: var(--gold-lit); }
+#container #search input.textbox { width: 180px; padding-block: 5px; }
+
+/* ---------- banner: picture slot "banner.jpg", the crest and the board's name ---------- */
+.rc-banner { position: relative; display: grid; place-items: center; min-height: 176px; background: linear-gradient(rgba(10, 18, 24, .15) 40%, rgba(10, 18, 24, .5) 78%, var(--abyss)), url(images/runeclan/slots/banner.jpg) center 60% / cover, #17303b; }
+.rc-banner canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#container a.rc-brand { position: relative; display: flex; align-items: center; gap: 18px; max-width: 94%; padding: 14px 0 34px; text-decoration: none; }
+.rc-brand img { flex: none; width: 104px; height: 104px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .65)); }
+.rc-brand span { min-width: 0; padding: 0 .06em .18em; overflow-wrap: anywhere; font: 700 clamp(28px, 4vw, 46px)/1.1 var(--display); color: #f3cd6c; background: linear-gradient(#fff3c6 12%, #f0c25a 48%, #a97620 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 0 #1b1003) drop-shadow(0 5px 12px rgba(0, 0, 0, .8)); }
+.rc-page-index .rc-banner { min-height: 430px; background-position: 0 0, center 50%; }
+.rc-page-index #container a.rc-brand { flex-direction: column; gap: 4px; text-align: center; }
+.rc-page-index .rc-brand img { width: 190px; height: 190px; }
+.rc-page-index .rc-brand span { font-size: clamp(36px, 6.4vw, 78px); }
+
+/* ---------- member strip ---------- */
+#container #panel { position: relative; z-index: 3; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 18px; width: min(1240px, 94%); margin: -30px auto 0; padding: 4px 10px; border: 10px solid transparent; border-image: url(images/runeclan/frame.svg) 20; background: linear-gradient(#22404e, #162a34) border-box; }
+#container #panel .upper, #container #panel .lower { padding: 0; border: 0; background: none; color: var(--soft); clear: none; }
+#container #panel .wrapper { width: auto; margin: 0; }
+#container #panel .upper .welcome { font-weight: 400; }
+#container #panel .upper a:link, #container #panel .upper a:visited { color: var(--gold); font-weight: 700; }
+#container #panel .upper a.logout, #container #panel .upper a.login, #container #panel .upper a.register, #container #panel .upper a.lost_password { margin-left: 10px; padding: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+#container #panel .lower .wrapper { display: flex; flex-wrap: wrap; gap: 0 18px; }
+#container #panel .lower ul.menu { float: none; display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; }
+#container #panel .lower br.clear { display: none; }
+#container #header #panel ul.menu li { margin: 0; }
+#container #header #panel ul.menu li a { padding: 6px 9px; background: none; line-height: 1.4; }
+#container #panel .lower a:link, #container #panel .lower a:visited { color: var(--text); }
+#container #panel .lower a:hover { color: var(--gold-lit); }
+
+/* ---------- framed windows ---------- */
+.tborder { box-sizing: border-box; width: 100%; padding: 0; border: 10px solid transparent; border-image: url(images/runeclan/frame.svg) 20; border-collapse: separate; border-spacing: 0; background: var(--slate); }
+.tborder .tborder { border-width: 0; border-image: none; }
+#container .tborder, #container .thead, #container .tborder tbody tr:last-child > td, #container .pagination a, #container fieldset, #container blockquote, #container .codeblock, #container .popup_menu, #container .popup_menu .popup_item { border-radius: 0; }
+.tfixed { table-layout: fixed; }
+.thead { padding: 11px 16px; border: 0; border-bottom: 1px solid var(--bronze); background: linear-gradient(#2a4a59, #172b35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); color: var(--gold); font: 700 18px/1.3 var(--display); text-shadow: 0 1px 2px #000; }
+.thead strong { font-weight: 700; }
+.thead a:link, .thead a:visited { color: var(--gold); }
+.thead a:hover, .thead a:active { color: var(--gold-lit); }
+.thead .smalltext, .thead .smalltext strong { font: 400 13px/1.45 var(--body); color: var(--text); }
+.thead > .smalltext:only-child, .thead > .smalltext:only-child strong { font: 700 18px/1.3 var(--display); color: var(--gold); }
+.thead .float_right { font: 400 13px/1.6 var(--body); color: var(--text); }
+.tcat { padding: 7px 14px; border: 0; border-bottom: 1px solid #060c10; background: #0e1b22; color: var(--soft); font-size: 13px; }
+.tcat a:link, .tcat a:visited { color: var(--gold); }
+.tcat strong { font-weight: 600; }
+.trow1, .trow2, .trow_shaded { padding: 13px 14px; border: 0; border-top: 1px solid #0a141a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045); }
+.trow1 { background: var(--slate); }
+.trow2 { background: #172932; }
+.trow_shaded { background: #3a2024; }
+tr td.trow1:first-child, tr td.trow2:first-child, tr td.trow_shaded:first-child, tr td.trow1:last-child, tr td.trow2:last-child, tr td.trow_shaded:last-child { border-left: 0; border-right: 0; }
+.tborder tbody tr:last-child > td { border-bottom: 0; }
+.trow_sep { padding: 7px 14px; border: 0; background: #0e1b22; color: var(--gold); font-weight: 600; }
+.tfoot { padding: 9px 14px; border: 0; border-top: 1px solid #0a141a; background: #0e1b22; color: var(--soft); }
+.tfoot a:link, .tfoot a:visited { color: var(--gold); }
+.trow_deleted { background: #2b2440; }
+.expcolimage { float: right; margin: 1px 0 0 12px; }
+.expcolimage img { padding: 5px; border: 1px solid var(--bronze); background: rgba(5, 9, 12, .6); cursor: pointer; }
+.expcolimage img:hover { border-color: var(--gold); }
+.expcolimage img[src$="collapse.png"] { content: url(images/runeclan/fold.svg); }
+.expcolimage img[src$="collapse_collapsed.png"] { content: url(images/runeclan/unfold.svg); }
+
+/* ---------- buttons: slate for the ordinary, gold for the one that starts something ---------- */
+body a.button:link, body a.button:visited, body a.button:hover, body a.button:active, body input.button, body button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; margin: 2px 2px 6px; padding: 4px 16px; border: 1px solid #05090c; border-radius: 3px; background: linear-gradient(#486878, #2a4350 48%, #1f3541 52%, #26404d); box-shadow: 0 0 0 1px var(--edge), inset 0 1px 0 rgba(255, 255, 255, .28); color: #fff6dd; font: 700 14px/1.2 var(--body); text-decoration: none; text-shadow: 0 1px 1px rgba(0, 0, 0, .7); cursor: pointer; }
+body input.button:hover, body button:hover { background: linear-gradient(#587b8c, #34515f 48%, #28434f 52%, #304e5c); box-shadow: 0 0 0 1px var(--gold), inset 0 1px 0 rgba(255, 255, 255, .35); color: var(--gold-lit); }
+body a.button:link, body a.button:visited, body input.button[name="submit"], body input.button[name="regsubmit"], body div[align="center"] > input.button[type="submit"]:not(input.button ~ input.button) { background: linear-gradient(#ffe39a, #e2ad3f 48%, #cb9128 52%, #dca53b); box-shadow: 0 0 0 1px #6d4c15, inset 0 1px 0 rgba(255, 255, 255, .6); color: #1f1203; text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
+body a.button:hover, body input.button[name="submit"]:hover, body input.button[name="regsubmit"]:hover, body div[align="center"] > input.button[type="submit"]:not(input.button ~ input.button):hover { background: linear-gradient(#fff0bf, #f2c258 48%, #dda339 52%, #ecb84e); box-shadow: 0 0 0 1px var(--gold-lit), 0 0 14px rgba(230, 185, 79, .45), inset 0 1px 0 rgba(255, 255, 255, .7); color: #1f1203; }
+body a.button:active, body input.button:active, body button:active { transform: translateY(1px); }
+body a.button.small_button { min-height: 28px; padding: 2px 11px; font-size: 13px; }
+
+/* ---------- the front page: forums, with the clan hall beside them ---------- */
+.rc-index { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 22px; align-items: start; }
+.rc-index .rc-main > br, .rc-side > br { display: none; }
+.rc-main > .tborder { margin-bottom: 20px; }
+.rc-side { display: grid; gap: 20px; min-width: 0; }
+.rc-side > .tborder { margin: 0; }
+.rc-hall { box-sizing: border-box; border: 10px solid transparent; border-image: url(images/runeclan/frame.svg) 20; background: var(--slate); }
+.rc-hall-art { height: 210px; background: linear-gradient(rgba(19, 34, 43, 0) 68%, var(--slate)), url(images/runeclan/slots/hall.jpg) center 40% / cover, #1b303b; }
+.rc-hall-text { padding: 4px 18px 16px; text-align: center; }
+.rc-hall h2 { margin: 0; color: var(--gold); font: 700 24px/1.2 var(--display); }
+.rc-hall p { margin: 6px 0 14px; }
+body:has(#panel a.login) .rc-member, body:not(:has(#panel a.login)) .rc-guest { display: none; }
+.rc-cat tr > td.tcat:last-child { text-align: left; }
+.rc-crowns ul { margin: 0; padding: 10px 16px 12px; list-style: none; }
+.rc-crowns li { display: flex; align-items: center; min-height: 32px; }
+.rc-crowns .rc-crown { font-size: 18px; line-height: 1; }
+.rc-crowns li .rc-crown:last-of-type { margin-right: 6px; }
+
+/* a category's title bar carries a strip of scenery: slots "cat-1.jpg" to "cat-3.jpg", in turn */
+.rc-cat { --strip: linear-gradient(90deg, #1d3440 48%, rgba(29, 52, 64, .45) 68%, rgba(19, 34, 43, 0) 84%); }
+.rc-cat > thead > tr > .thead { height: 62px; padding: 14px 18px; background: var(--strip), url(images/runeclan/slots/cat-1.jpg) right 46% / max(52%, 420px) auto no-repeat, #1d3440; font-size: 22px; vertical-align: middle; }
+table.rc-cat:nth-of-type(3n+2) > thead > tr > .thead { background-image: var(--strip), url(images/runeclan/slots/cat-2.jpg); }
+table.rc-cat:nth-of-type(3n) > thead > tr > .thead { background-image: var(--strip), url(images/runeclan/slots/cat-3.jpg); }
+.rc-cat > thead > tr > .thead br { display: none; }
+.rc-cat > thead .smalltext { max-width: 56%; }
+.rc-cat > thead .expcolimage { margin: -7px -11px 0 12px; }
+#container .rc-cat td.trow1, #container .rc-cat td.trow2 { padding: 14px 12px; vertical-align: middle; }
+#container .rc-cat tr:hover > td.trow1, #container .rc-cat tr:hover > td.trow2, .tborder .inline_row:hover > td { background: #203844; }
+#container .rc-cat td:first-child.trow1, #container .rc-cat td:first-child.trow2 { width: 1%; padding: 14px 4px 14px 16px; }
+.rc-cat td:is(.trow1, .trow2) strong a { color: var(--text); font-size: 17px; font-weight: 700; }
+.rc-cat td:is(.trow1, .trow2) strong a:hover { color: var(--gold-lit); text-decoration: none; }
+.rc-cat td:is(.trow1, .trow2) .smalltext { color: var(--soft); }
+.rc-cat td:nth-child(3):is(.trow1, .trow2), .rc-cat td:nth-child(4):is(.trow1, .trow2) { width: 70px; font: 700 17px/1.2 var(--body); }
+.rc-cat td:last-child:is(.trow1, .trow2) { width: 200px; text-align: left; white-space: normal !important; }
+.rc-cat td:last-child .smalltext { display: block; font-size: 13px; line-height: 1.45; }
+.rc-cat td:last-child .smalltext > a:first-child strong { color: var(--gold); font-size: 14px; font-weight: 600; }
+
+/* rune stones: lit when there is something new, dark once read */
+#container .forum_status { display: block; width: 42px; height: 42px; margin: 0 auto; background: url(images/runeclan/rune-read.svg) center / contain no-repeat; }
+#container .forum_on { background-image: url(images/runeclan/rune-new.svg); animation: rc-pulse 2.6s ease-in-out infinite alternate; }
+#container .forum_offclose { background-image: url(images/runeclan/rune-closed.svg); }
+#container .forum_offlink { background-image: url(images/runeclan/rune-link.svg); }
+@keyframes rc-pulse { from { filter: drop-shadow(0 0 1px rgba(56, 214, 255, .3)); } to { filter: drop-shadow(0 0 9px rgba(56, 214, 255, .75)); } }
+/* a click on this one marks the sub-forum read, so it stays a real element; the hard space ties it to the name */
+#container .subforumicon { display: inline; margin: 0 0 0 4px; background: none; color: #7f97a3; }
+.subforumicon::before { content: "\25c6\00a0"; }
+#container .subforum_minion { color: var(--rune); text-shadow: 0 0 6px var(--rune); }
+.forum_legend { display: flex; flex-wrap: wrap; gap: 6px 8px; color: var(--soft); }
+.forum_legend dt, .forum_legend dd { float: none; display: inline-flex; align-items: center; margin: 0; }
+.forum_legend dd { margin-right: 14px; }
+.forum_legend dt .forum_status { width: 24px; height: 24px; animation: none; }
+.rc-cat td > div[style*="center"]:only-child { text-align: left !important; }
+
+/* ---------- thread list ---------- */
+@media (min-width: 761px) { #content td[valign="top"][width="180"] { width: 236px; } }
+#container .thread_status { display: block; width: 28px; height: 28px; margin: 0 auto; background: url(images/runeclan/rune-read.svg) center / contain no-repeat; }
+#container .thread_status[class*="new"] { background-image: url(images/runeclan/rune-new.svg); }
+#container .thread_status[class*="hot"] { background-image: url(images/runeclan/rune-hot.svg); filter: saturate(.55) brightness(.8); }
+#container .thread_status[class*="new"][class*="hot"] { filter: none; }
+#container .thread_status[class*="close"] { background-image: url(images/runeclan/rune-closed.svg); }
+#container .thread_status[class*="move"] { background-image: url(images/runeclan/rune-link.svg); }
+.thread_legend dd { display: flex; align-items: center; gap: 7px; }
+#container .thread_legend .thread_status { flex: none; width: 24px; height: 24px; margin: 0; }
+.tborder .inline_row a[id^="tid_"], .tborder .inline_row [id^="tid_"] > a, tr:has(> td > .thread_status) > td:nth-child(3) > a, tr:not(:has(> td > .thread_status)) > td:nth-child(2):has(~ td > a[onclick*="whoPosted"]) > a { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.tborder .inline_row .subject_new a, .subject_new { font-weight: 700; }
+.tborder .inline_row a[id^="tid_"]:hover, .tborder .inline_row [id^="tid_"] > a:hover, tr:has(> td > .thread_status) > td:nth-child(3) > a:hover, tr:not(:has(> td > .thread_status)) > td:nth-child(2):has(~ td > a[onclick*="whoPosted"]) > a:hover { color: var(--gold-lit); text-decoration: none; }
+.tborder .inline_row td[align="center"] { font: 700 16px/1.2 var(--body); }
+.thread_start_datetime { color: var(--soft); }
+
+/* ---------- posts ---------- */
+#posts_container { padding: 0; }
+#container .post { overflow: hidden; border-top: 1px solid var(--bronze); background: var(--slate); }
+#posts > .post:first-child, #posts > a:first-child + .post { border-top: 0; }
+#container .post .post_author { --rank: var(--edge); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px; border: 0; border-bottom: 1px solid #0a141a; background: linear-gradient(90deg, #213b48, #182b35); }
+#container .post .post_author:has(.rc-crown-gold, span[style*=" green"] > strong > em) { --rank: #e6b94f; background: linear-gradient(90deg, #4a3a18, #213640 46%, #182b35); }
+#container .post .post_author:has(.rc-crown-silver, span[style*="CC00CC"] > strong) { --rank: #c9d5de; background: linear-gradient(90deg, #43535e, #213640 46%, #182b35); }
+#container .post .post_author:has(.rc-crown-sapphire) { --rank: #4f90f0; background: linear-gradient(90deg, #1c3a69, #1e3540 46%, #182b35); }
+#container .post .post_author:has(.rc-crown-emerald) { --rank: #35c674; background: linear-gradient(90deg, #14492d, #1c363a 46%, #182b35); }
+#container .post .post_author:has(.rc-crown-ruby) { --rank: #ea4551; background: linear-gradient(90deg, #56202a, #26323c 46%, #182b35); }
+#container .post .post_author:has(.rc-crown-diamond) { --rank: #cfeffb; background: linear-gradient(90deg, #264655, #1e3742 46%, #182b35); }
+.post .post_author div.author_avatar { float: none; margin: 0; }
+.post .post_author div.author_avatar img { display: block; width: 72px; height: 72px; max-width: none; box-sizing: border-box; padding: 0; border: 3px solid var(--rank); border-radius: 3px; background: var(--well); object-fit: cover; box-shadow: 0 0 0 1px #05090c, inset 0 0 0 1px #05090c, 0 4px 10px rgba(0, 0, 0, .45); }
+.post .post_author div.author_information { float: none; padding: 0; line-height: 1.45; }
+.post .post_author div.author_information .largetext a { color: var(--text); font: 700 20px/1.3 var(--body); }
+.post .post_author div.author_information .smalltext { color: #d3dbdb; }
+/* levels stand in for MyBB's yellow stars; a group's own star picture still shows */
+#content img[src$="images/star.png"], #content img[src$="images/star.png"] + br { display: none; }
+.post .post_author div.author_statistics { float: none; margin-left: auto; padding: 0; color: var(--soft); font-size: 13px; line-height: 1.5; text-align: right; }
+
+/* a member's level, with the way to the next one as a bar */
+.rc-level { display: block; width: 148px; margin: 0 0 5px auto; }
+.rc-level[hidden], .rc-page-member .rc-level + br { display: none; }
+.rc-level b { display: block; margin-bottom: 3px; color: var(--gold); font: 700 17px/1.2 var(--display); }
+.rc-level i { display: block; height: 9px; padding: 1px; border: 1px solid var(--bronze); background: #05090c; }
+.rc-level u { display: block; height: 100%; background: linear-gradient(#b8f39a, #4fae34 50%, #2f7f1c); text-decoration: none; }
+.rc-level.rc-max u { background: linear-gradient(#fff0b0, #e6b94f 50%, #a8751f); }
+fieldset .rc-level { margin: 6px 0 8px; }
+
+.post .post_content { padding: 12px 20px 4px; }
+.post .post_head { padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 13px; }
+.post .post_head span.post_date, .post .post_head span.post_date a { color: var(--soft); }
+.post_body { padding: 14px 0; font-size: 16px; line-height: 1.7; }
+.post_content .signature { margin-top: 8px; padding: 10px 0 4px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+.post .post_meta, .post .post_meta a:link, .post .post_meta a:visited { color: var(--soft); font-size: 13px; }
+#container .post_controls { padding: 4px 14px 12px; border: 0; background: none; }
+#container .postbit_buttons > a:link, #container .postbit_buttons > a:visited { margin: 2px 3px; padding: 4px 10px; border: 1px solid #05090c; border-radius: 3px; background: linear-gradient(#304c5a, #1d333e); box-shadow: 0 0 0 1px var(--line); color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; }
+.postbit_buttons a span { line-height: 16px; vertical-align: middle; }
+#container .postbit_buttons > a:hover { background: linear-gradient(#3e6070, #28444f); box-shadow: 0 0 0 1px var(--gold); color: var(--gold-lit); }
+@media (min-width: 641px) {
+	#container .post.classic { display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: 1fr auto; padding-top: 0; }
+	#container .post.classic > .post_author { box-sizing: border-box; grid-area: 1 / 1 / 2 / 2; float: none; width: auto; margin: 0; padding: 18px 12px; }
+	#container .post.classic > .post_content { box-sizing: border-box; grid-area: 1 / 2 / 2 / 3; float: none; width: auto; padding: 12px 20px; }
+	#container .post.classic > .post_controls { grid-column: 1 / 3; }
+}
+#container .post.classic .post_author { display: block; border-width: 0; background-image: none; background-color: var(--slate-up); text-align: center; overflow-wrap: anywhere; }
+#container .post.classic .post_author div.author_avatar img { margin: 0 auto 8px; }
+#container .post.classic .post_author div.author_information { text-align: center; }
+#container .post.classic .post_author div.author_statistics { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); text-align: center; }
+#container .post.classic .rc-level { margin-inline: auto; }
+#container .post.unapproved_post .post_author { background: #3a2024; }
+#container .post.deleted_post .post_author { background: #2b2440; }
+.ignored_post, .deleted_post_hidden, .deleted_post_collapsed { border-top-color: var(--bronze); }
+blockquote { margin: 12px 0; padding: 10px 16px; border: 1px solid var(--line); background: #0e1b22; }
+blockquote cite { margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1px solid var(--line); color: var(--gold); font-weight: 700; }
+blockquote cite > span { color: var(--soft); }
+.codeblock { border: 1px solid var(--line); background: var(--well); }
+.codeblock + .codeblock, .codeblock + br + .codeblock { margin-top: 10px; }
+.codeblock .title { border-bottom: 1px solid var(--line); color: var(--soft); }
+.codeblock code { box-sizing: border-box; width: 0; min-width: 100%; color: #d6e6ea; }
+.post_body, .signature, .navigation, .thead strong, .rc-page-moderation td:nth-child(2) { overflow-wrap: anywhere; }
+.post .post_head span.edited_post, .post .post_head span.edited_post a { color: var(--soft); font-size: 12px; }
+#container ul.thread_tools li { height: 18px; margin-bottom: 7px; padding-bottom: 0; overflow: hidden; font-size: 13px; line-height: 18px; white-space: nowrap; }
+hr { height: 1px; border: 0; background: var(--bronze); }
+img.attachment { border-color: var(--line); }
+
+/* ---------- forms ---------- */
+fieldset, fieldset.trow1, fieldset.trow2 { padding: 14px; border: 1px solid var(--line); background: var(--slate); }
+legend { padding: 0 8px; color: var(--gold); font: 700 16px/1.3 var(--display); }
+input.textbox, .subject_editable input[name="value"], textarea, select, .thead input.textbox, .thead select { box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--edge); border-radius: 2px; background: var(--well); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .45); color: var(--text); font: 15px/1.4 var(--body); }
+input.textbox:focus, .subject_editable input[name="value"]:focus, textarea:focus, select:focus { border-color: var(--gold); outline: 1px solid var(--gold); }
+::placeholder { color: #8ea0a6; opacity: 1; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--gold); }
+.editor_control_bar, .post .editor_control_bar { border: 1px solid var(--edge); background: var(--slate-up); }
+.popup_menu { border: 1px solid var(--bronze); background: var(--slate); box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
+.popup_menu .popup_item { padding: 7px 13px; background: none; color: var(--text); }
+.popup_menu .popup_item:hover { background: #2a4552; color: var(--gold-lit); }
+.modal { max-width: calc(100% - 4px); background: var(--slate); box-shadow: 0 16px 50px #000; }
+.modal .thead { padding-right: 34px; }
+/* the short messages that slide in at the corner */
+.jGrowl .jGrowl-notification, .jGrowl .jGrowl-notification:is(.jgrowl_success, .jgrowl_error, .jgrowl_process), .jGrowl .jGrowl-closer { max-width: calc(100vw - 50px); border: 1px solid var(--bronze); border-radius: 3px; background: #33290f; box-shadow: 0 8px 24px rgba(0, 0, 0, .6); color: var(--text); font: 14px/1.5 var(--body); opacity: 1; }
+.jGrowl .jGrowl-notification.jgrowl_success { border-color: #3c8f5b; background: #17342a; }
+.jGrowl .jGrowl-notification.jgrowl_error { border-color: #a8453c; background: #3a1c1e; }
+.jGrowl button.jGrowl-close { float: right; min-height: 24px; margin: -2px -4px 0 10px; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--gold); font-size: 20px; }
+div.jqi, div.jqi .jqistate { background-color: var(--slate); color: var(--text); }
+div.jqi, div.jqi .jqisubstate { border-color: var(--bronze); }
+div.jqi .jqititle { border-bottom-color: var(--line); color: var(--gold); }
+div.jqi .jqimessage { color: var(--text); }
+div.jqi .jqibuttons { border-top-color: var(--line); background-color: #0e1b22; }
+.select2-container .select2-choice, .select2-container-multi .select2-choices, .select2-drop, .select2-results, .select2-search input { border-color: var(--edge) !important; background: var(--well) !important; color: var(--text) !important; }
+.select2-container .select2-choice .select2-arrow { border-left-color: var(--edge) !important; background: #2a4350 !important; }
+.select2-results .select2-highlighted, .select2-results .select2-highlighted .select2-match { background: #2a4552 !important; color: var(--gold-lit) !important; }
+.select2-results .select2-no-results, .select2-results .select2-searching, .select2-results .select2-selection-limit { background: var(--slate-up) !important; color: var(--text); }
+.select2-container-multi .select2-choices .select2-search-choice { border-color: var(--edge) !important; background: #2a4552 !important; box-shadow: none !important; color: var(--text) !important; }
+select option:checked { background: linear-gradient(#8a6a2b, #8a6a2b); color: #fff; }
+.usercp_nav_item, .modcp_nav_item { box-sizing: border-box; height: 18px; margin: 2px 0; padding-top: 0; padding-bottom: 0; overflow: hidden; line-height: 18px; white-space: nowrap; }
+.usercp_nav_sub_pmfolder, .usercp_nav_trash_pmfolder, .usercp_nav_email, .usercp_nav_password, .usercp_nav_username, .usercp_nav_editsig, .usercp_nav_avatar { margin-left: 22px; padding-left: 23px; background-position-x: -19px; }
+/* the User CP and Mod CP menu's title doubles as the button that opens it on a narrow screen */
+.thead button.rc-fold { position: absolute; inset: 0; min-height: 0; margin: 0; border: 0; border-radius: 0; background: url(images/runeclan/unfold.svg) right 14px center no-repeat; box-shadow: none; }
+.thead button.rc-fold[aria-expanded="true"] { background-image: url(images/runeclan/fold.svg); }
+.select2-container .select2-choice.select2-default > .select2-chosen { color: var(--soft) !important; }
+
+/* ---------- notes, page links and the rest ---------- */
+.pm_alert, .red_alert, div.error, .success_message { margin-bottom: 16px; padding: 10px 18px; font-size: 14px; }
+.pm_alert { border: 1px solid var(--bronze); background: #33290f; color: var(--text); }
+.red_alert, div.error { border: 1px solid #a8453c; background: #3a1c1e; color: var(--bad); }
+.red_alert a:link, .red_alert a:visited, div.error p, div.error p em { color: var(--bad); }
+.success_message { color: var(--good); }
+.pm_alert .float_right a { display: block; margin: -4px -8px -4px 8px; padding: 6px 8px; line-height: 1; }
+img[src$="dismiss_notice.png"] { content: url(images/runeclan/close.svg); }
+img[src$="paperclip.png"] { filter: brightness(2.4); }
+.inline_row img[src$="jump.png"], td > a > img[src$="jump.png"], blockquote cite img { vertical-align: -3px; }
+.error_message, .high_warning, .imminent_banned, .high_banned { color: var(--bad); font-size: 14px; }
+.low_banned { color: var(--good); }
+.low_warning { color: #f0a94a; }
+.pagination { padding: 0; font-size: 14px; }
+.pagination a, .pagination .pagination_current { display: inline-block; min-width: 16px; margin: 2px; padding: 4px 9px; border: 1px solid #05090c; border-radius: 2px; background: linear-gradient(#304c5a, #1d333e); box-shadow: 0 0 0 1px var(--line); text-align: center; }
+.pagination a:link, .pagination a:visited { color: var(--text); }
+.pagination a:hover { box-shadow: 0 0 0 1px var(--gold); background: #28444f; color: var(--gold-lit); }
+.pagination .pagination_current, #container .pagination a.pagination_current { border: 1px solid #05090c; background: linear-gradient(#ffe39a, #cb9128); color: #1f1203; }
+.pagination_breadcrumb, .drop_go_page { border: 1px solid var(--bronze); outline: 0; background: var(--slate); }
+.navigation { margin: 0 0 10px; color: var(--soft); font-size: 14px; }
+.navigation a:link, .navigation a:visited { color: var(--text); }
+td.tcat[colspan="3"]:has(a[href*="sortby=subject"]) { text-align: left; }
+.navigation img[src$="nav_bit.png"] { content: url(images/runeclan/branch.svg); }
+.navigation .active { color: var(--gold); font-size: 15px; font-weight: 700; }
+.highlight { background: #6b521a; color: #fff6d8; }
+.online { color: var(--good); }
+.offline { color: var(--soft); }
+.trow_selected, tr.trow_selected td, .selectall { border-color: var(--bronze); background: #3b3115; color: var(--text); }
+.trow_selected a:link, .trow_selected a:visited { color: var(--gold-lit); }
+.poll_votedfor { background: #20372a; }
+.tfixed:has(.pollbar) { table-layout: auto; }
+.tfixed:has(.pollbar) td:nth-child(n+3), .tfixed:has(.pollbar) .tfoot { white-space: nowrap; }
+.pollbar { height: 12px; border: 1px solid var(--bronze); background: linear-gradient(#b8f39a, #4fae34 50%, #2f7f1c); }
+.trow_reputation_positive { background: #17342a; }
+.trow_reputation_negative { background: #3a2024; }
+.reputation_positive { color: var(--good); }
+.reputation_neutral { color: var(--soft); }
+.reputation_negative { color: var(--bad); }
+._neutral { border-color: var(--edge); background: var(--slate-up); color: var(--text); }
+._plus { border-color: #3c8f5b; background: #17342a; color: var(--good); }
+._minus { border-color: #a8453c; background: #3a1c1e; color: var(--bad); }
+.usercp_container, .pmspace_container, .bottommenu, .usercp_notepad, .modqueue_message { border-color: var(--line); background-color: var(--well); color: var(--text); }
+.modqueue_controls { width: auto; margin: 0 0 8px 14px; padding: 6px 12px; border: 1px solid var(--line); background: var(--slate-up); }
+.modqueue_controls label:last-child { margin-right: 0; }
+.modqueue_meta { color: var(--soft); }
+.modqueue_mass { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; width: auto; padding-top: 10px; }
+.modqueue_mass li a { padding: 4px 10px; border-color: var(--line); }
+.modqueue_mass li a:hover { border-color: var(--gold); background: #203844; }
+#content #dropzone { border-color: var(--edge) !important; }
+#content tr[id^="attachment_"] > td:nth-child(2) { white-space: normal !important; overflow-wrap: anywhere; }
+.editor { border-color: var(--edge); background: var(--slate); }
+#debug { float: none; font-size: 12px; clear: both; padding-top: 16px; color: var(--soft); text-align: center; }
+
+/* "Skip to content" waits above the page until a keyboard user tabs to it */
+#container a.rc-skip:link, #container a.rc-skip:visited { position: absolute; z-index: 60; left: 12px; top: -64px; padding: 9px 18px; border: 1px solid var(--gold); background: var(--slate); color: var(--gold-lit); font-weight: 700; }
+#container a.rc-skip:focus { top: 8px; }
+
+/* ---------- footer: picture slot "footer.jpg" ---------- */
+.rc-vista { height: clamp(150px, 16vw, 340px); margin-top: 10px; background: linear-gradient(var(--abyss), rgba(10, 18, 24, .1) 38%, rgba(7, 15, 20, 0)), url(images/runeclan/slots/footer.jpg) center bottom / cover; }
+#container #footer { border-top: 2px solid var(--bronze); background: #070f14; color: var(--soft); font-size: 14px; }
+#container #footer .upper { padding: 18px 0 12px; border: 0; background: none; font-size: 14px; }
+#container #footer .upper .wrapper, #container #footer .lower .wrapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+#container #footer ul.bottom_links { float: none; order: -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; }
+#container #footer ul.menu li { margin: 0; }
+#container #footer a:link, #container #footer a:visited { color: var(--text); font-weight: 400; }
+#container #footer a:hover { color: var(--gold-lit); }
+#container #footer .upper .language, #container #footer .upper .theme { float: none; margin: 0; }
+#container #footer .upper select { border-color: var(--edge); }
+#container #footer .lower { padding: 12px 0 22px; color: var(--soft); font-size: 13px; }
+#container #footer .lower #current_time { float: none; color: var(--soft); }
+
+/* ---------- narrower screens ----------
+   Never put a space in front of a colon in a selector here: MyBB's "minify stylesheets" option removes it and the rule stops working. */
+@media (max-width: 1020px) {
+	.rc-index { grid-template-columns: minmax(0, 1fr); }
+	.rc-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+	.rc-side > table.tborder { grid-column: 1 / -1; }
+	.rc-page-index .rc-banner { min-height: 350px; }
+	.rc-page-index .rc-brand img { width: 150px; height: 150px; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]) > td[style*="nowrap"] { white-space: normal !important; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]) > td[style*="nowrap"] .smalltext > a { overflow-wrap: anywhere; }
+	/* User CP, messages and Mod CP: the menu goes above the page and folds down to its title */
+	table:has(> tbody > tr > td > .tborder a[class*="cp_nav_item"]), table:has(> tbody > tr > td > .tborder a[class*="cp_nav_item"]) > tbody, table:has(> tbody > tr > td > .tborder a[class*="cp_nav_item"]) > tbody > tr, table:has(> tbody > tr > td > .tborder a[class*="cp_nav_item"]) > tbody > tr > td { display: block; width: auto; }
+	td:has(> .tborder a[class*="cp_nav_item"]) { margin-bottom: 16px; }
+	.rc-menu:not(.rc-open) > tbody > tr:not(:has(> .thead)) { display: none; }
+	.rc-menu > tbody > tr > .thead { position: relative; }
+	.rc-fold { display: block; }
+}
+@media (max-width: 900px) {
+	/* menu and search box still fit on one line, and the legend keeps each icon with its words */
+	#container #logo ul.top_links { margin-left: -9px; font-size: 15px; }
+	#container #header #logo ul.menu li a { padding: 0 9px; }
+	#container #search input.textbox { width: 120px; }
+	.forum_legend { display: grid; grid-template-columns: repeat(4, max-content auto); justify-content: start; }
+}
+@media (max-width: 760px) {
+	#content input.textbox, #content select, #content textarea { max-width: 100%; }
+	.tfoot select, .tfoot .button { margin-block: 3px; }
+	#content .select2-container { width: 100% !important; max-width: 100%; }
+	.thead .float_right { max-width: 100%; }
+
+	/* the portal's side column stacks on top of the news */
+	td[valign="top"][width="200"], td[valign="top"][width="200"] + td + td[valign="top"] { display: block; width: auto; margin-bottom: 16px; }
+	td[valign="top"][width="200"] + td:not([valign]) { display: none; }
+	table:has(> tbody > tr > td[valign="top"][width="200"]) { table-layout: fixed; }
+
+	/* forms: the label goes above its field, and pages made of two halves become one column */
+	:where(#content form table.tborder:not(:has(> tbody > tr > td:nth-child(3))), #content table:has(> tbody > tr > td[width="50%"][valign="top"]), #content table:has(> tbody > tr > td[width="100%"] > .tborder), #content table:has(> tbody > tr > td[style*="300px"]), #content table:has(> tbody > tr > td > input[name="delete"]), #content table:has(> tbody > tr > td > #dropzone), #content form[action*="memberlist.php"] table.tborder),
+	:where(#content form table.tborder:not(:has(> tbody > tr > td:nth-child(3))), #content table:has(> tbody > tr > td[width="50%"][valign="top"]), #content table:has(> tbody > tr > td[width="100%"] > .tborder), #content table:has(> tbody > tr > td[style*="300px"]), #content table:has(> tbody > tr > td > input[name="delete"]), #content table:has(> tbody > tr > td > #dropzone), #content form[action*="memberlist.php"] table.tborder) > :is(thead, tbody),
+	:where(#content form table.tborder:not(:has(> tbody > tr > td:nth-child(3))), #content table:has(> tbody > tr > td[width="50%"][valign="top"]), #content table:has(> tbody > tr > td[width="100%"] > .tborder), #content table:has(> tbody > tr > td[style*="300px"]), #content table:has(> tbody > tr > td > input[name="delete"]), #content table:has(> tbody > tr > td > #dropzone), #content form[action*="memberlist.php"] table.tborder) > :is(thead, tbody) > tr,
+	:where(#content form table.tborder:not(:has(> tbody > tr > td:nth-child(3))), #content table:has(> tbody > tr > td[width="50%"][valign="top"]), #content table:has(> tbody > tr > td[width="100%"] > .tborder), #content table:has(> tbody > tr > td[style*="300px"]), #content table:has(> tbody > tr > td > input[name="delete"]), #content table:has(> tbody > tr > td > #dropzone), #content form[action*="memberlist.php"] table.tborder) > :is(thead, tbody) > tr > td { display: block; width: auto !important; }
+	#content form table.tborder:not(:has(> tbody > tr > td:nth-child(3))) > tbody > tr > td:first-child:not(:last-child) { padding-bottom: 2px; }
+	#content form table.tborder:not(:has(> tbody > tr > td:nth-child(3))) > tbody > tr > td:nth-child(2) { padding-top: 4px; border-top: 0; box-shadow: none; }
+	td[width="50%"][valign="top"] + td:not([valign]):not([class]) { display: none; }
+	td[width="50%"][valign="top"]:not([class]) { margin-bottom: 16px; }
+	td[width="100%"]:has(> .tborder) + td { padding: 16px 0 0 !important; }
+	td[width="100%"]:has(> .tborder) + td > .tborder { width: 100% !important; }
+	#content td[style*="300px"] { width: auto !important; padding-top: 14px; }
+	/* a tick box keeps its place beside the words */
+	#content table.tborder > tbody > tr:has(> td:first-child:not(:last-child) > input[type="checkbox"]:only-child, > td:first-child:not(:last-child) > input[type="radio"]:only-child):not(:has(> td:nth-child(3))) { display: grid; grid-template-columns: 46px minmax(0, 1fr); }
+	#content table.tborder > tbody > tr:has(> td:first-child:not(:last-child) > input[type="checkbox"]:only-child, > td:first-child:not(:last-child) > input[type="radio"]:only-child):not(:has(> td:nth-child(3))) > td { padding: 13px 10px; }
+	/* "delete this post": the words first, then the box and the button */
+	#content tr:has(> td > input[name="delete"]) { display: grid; grid-template-columns: 1fr auto; align-items: center; background: var(--slate); }
+	#content tr:has(> td > input[name="delete"]) > td { border: 0; box-shadow: none; }
+	#content tr:has(> td > input[name="delete"]) > td:nth-child(2) { grid-area: 1 / 1 / 2 / 3; }
+	#content tr[id^="attachment_"] { display: grid; grid-template-columns: 42px minmax(0, 1fr); background: #172932; }
+	#content tr[id^="attachment_"] > td { border: 0; box-shadow: none; }
+	#content tr[id^="attachment_"] > td:nth-child(3) { grid-column: 2; padding-top: 0; white-space: normal !important; text-align: left !important; }
+	#content form[action*="memberlist.php"] tr:has(> td.tcat:nth-child(3)) { display: none; }
+	.modqueue_controls { float: none; margin: 0 0 10px; }
+	#content li[id^="buddy_"], #content li[id^="ignored_"] { width: 100% !important; }
+	.tfixed:has(.pollbar) col:nth-child(1) { width: 48% !important; }
+	.tfixed:has(.pollbar) col:nth-child(2) { width: 24% !important; }
+	/* poll choices: name, then the votes under it */
+	#content td > table:not(.tborder):has(input.textbox[name^="options["]) > tbody > tr { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 4px 6px; padding-bottom: 8px; }
+	#content input.textbox[name^="options["], #content input.textbox[name^="votes["], #content fieldset textarea { width: 100%; }
+	fieldset { min-width: 0; }
+	#content fieldset .float_left[style*="120px"] { float: none; width: auto !important; text-align: left !important; }
+	#content fieldset div[style*="130px"] { margin: 6px 0 0 !important; }
+
+	/* staff tables with many columns keep readable columns and slide sideways inside their frame */
+	html:not(.rc-page-showteam) #content table.tborder:has(> tbody > tr > td.tcat:nth-child(4), > thead > tr > td.tcat:nth-child(4)):not(:has(td[width="14%"], .forum_status, a[onclick*="whoPosted"], a[href*="sort=regdate"], a[href*="pmid="])) { display: block; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--bronze) var(--well); }
+	html:not(.rc-page-showteam) #content table.tborder:has(> tbody > tr > td.tcat:nth-child(4)):not(:has(td[width="14%"], .forum_status, a[onclick*="whoPosted"], a[href*="sort=regdate"], a[href*="pmid="])) > tbody { display: table; width: 100%; min-width: 540px; }
+	html:not(.rc-page-showteam) #content table.tborder:has(> tbody > tr > td.tcat:nth-child(4)):not(:has(> tbody > tr > td[class^="trow"]:nth-child(3))) > tbody { min-width: 0; }
+	html:not(.rc-page-showteam) #content table.tborder:has(> tbody > tr > td.tcat:nth-child(4)):not(:has(> tbody > tr > td[class^="trow"]:nth-child(3))) > tbody > tr:has(> td.tcat:nth-child(4)) { display: none; }
+	#content table.tborder:has(td.tcat:nth-child(4)) > * > tr > .thead > :is(strong, div) { display: block; max-width: calc(100vw - 76px); white-space: normal; }
+	#content table.tborder.rc-more { mask-image: linear-gradient(90deg, #000 calc(100% - 64px), rgba(0, 0, 0, .2) calc(100% - 9px), #000 calc(100% - 8px)); }
+	html:not(.rc-page-showteam) #content table.tborder:has(> tbody > tr > td.tcat:nth-child(4)):not(:has(td[width="14%"], .forum_status, a[onclick*="whoPosted"], a[href*="sort=regdate"], a[href*="pmid="])) > tbody > tr > .thead { text-align: left; }
+	html:not(.rc-page-showteam) #content table.tborder:has(> tbody > tr > td.tcat:nth-child(4)):not(:has(td[width="14%"], .forum_status, a[onclick*="whoPosted"], a[href*="sort=regdate"], a[href*="pmid="])) > tbody > tr > .thead > .float_right, #content table.tborder:has(> thead > tr > td.tcat:nth-child(4)) > thead > tr > .thead > .float_right { float: none; margin-bottom: 4px; }
+	/* the forum team fits without sliding: the last visit drops out and the buttons show their pictures */
+	.rc-page-showteam #content table.tborder > tbody > tr > td:nth-last-child(3) { display: none; }
+	.rc-page-showteam #container .postbit_buttons > a > span { display: block; width: 18px; overflow: hidden; padding-right: 0; white-space: nowrap; text-indent: 40px; }
+
+	/* forum tables: rune, name and last post */
+	table.tborder:has(> tbody > tr > td > .forum_status) > tbody > tr:has(.forum_status) > td:is(:nth-child(3), :nth-child(4)), .rc-cat tr > td.tcat:nth-child(2), .rc-cat tr > td.tcat:nth-child(3), table.tborder:not(.rc-cat):has(> tbody > tr > td > .forum_status) > tbody > tr > td.tcat[style*="85"], table.tborder:not(.rc-cat):has(> tbody > tr > td > .forum_status) > tbody > tr > td.tcat:is([width="85"], [width="85"] + td[width="85"]) { display: none; }
+	table.tborder:has(> tbody > tr > td > .forum_status) > tbody > tr:has(.forum_status) > td:last-child { width: 38%; white-space: normal !important; }
+
+	/* thread lists: the title gets the width, the reply count sits beside it and the last post goes underneath */
+	:where(table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"])), :where(table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"])) > tbody, :where(table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"])) > tbody > tr, :where(table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"])) > tbody > tr > td { display: block; width: auto; }
+	table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"]) > tbody > tr:has(> td.tcat + td.tcat) { display: flex; justify-content: flex-end; }
+	table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"]) > tbody > tr > td.tcat:not(:has(> input[type="checkbox"])):not(:only-child) { display: none; }
+	table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"]) > tbody > tr > td.tcat:has(> input[type="checkbox"]) { width: 100%; padding: 6px 14px; text-align: right; }
+	table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"]) td.thead:has(> .float_right) { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 3px; }
+	table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"]) td.thead > .float_right, table.tborder:has(> tbody > tr > td > a[onclick*="whoPosted"]) td.thead > .float_right strong { font: 500 13px/1.4 var(--body); }
+	table.tborder tr:is(:has(> td > a[onclick*="whoPosted"]), :has(> td.forumdisplay_announcement)) { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; border-top: 1px solid var(--line); }
+	table.tborder tr:has(> td.trow_sep) + tr { border-top: 0; }
+	table.tborder tr:is(:has(> td > a[onclick*="whoPosted"]), :has(> td.forumdisplay_announcement)) > td { display: none; min-width: 0; padding: 0; border: 0; box-shadow: none; }
+	table.tborder tr:is(:has(> td > a[onclick*="whoPosted"]), :has(> td.forumdisplay_announcement)) > td:nth-child(1) { display: flex; align-items: center; grid-area: 1 / 1 / 6 / 2; padding-left: 12px; }
+	table.tborder tr:is(:has(> td > .thread_status), :has(> td.forumdisplay_announcement)) > td:nth-child(3) { display: block; grid-area: 1 / 2 / 2 / 3; padding: 12px 8px 2px 6px; }
+	table.tborder tr:is(:has(> td > a[onclick*="whoPosted"]), :has(> td.forumdisplay_announcement)) > td:has(> a[onclick*="whoPosted"]) { display: block; grid-area: 1 / 3 / 2 / 4; padding: 10px 4px 0; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]) > td > a[onclick*="whoPosted"] { display: inline-block; min-width: 28px; padding: 2px 9px 1px; border-radius: 2px; background: var(--slate-up); text-align: center; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]) > td[style*="nowrap"]:not(:has(> input)) { display: block; grid-area: 4 / 2 / 5 / 4; padding: 0 8px 12px 6px; text-align: left !important; white-space: normal !important; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]) > td[style*="nowrap"] br { display: none; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]) > td[style*="nowrap"] .smalltext > br + a::before { content: "\00b7"; display: inline-block; margin-right: 5px; color: var(--soft); }
+	form input[name="value"] { width: 100%; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]) > td:has(> input[type="checkbox"]) { display: flex; align-items: center; grid-area: 1 / 4 / 6 / 5; padding: 0 12px 0 6px; }
+	/* search results also name the forum, and who wrote the post */
+	table.tborder tr:has(> td > .thread_status) > td:nth-child(4):has(> a:not([onclick])) { display: block; grid-area: 2 / 2 / 3 / 4; padding: 0 8px 1px 6px; font: 400 13px/1.4 var(--body); text-align: left; }
+	table.tborder tr:has(> td > .thread_status) > td:nth-child(5):has(> a:not([onclick])) { display: block; grid-area: 3 / 2 / 4 / 4; padding: 0 8px 1px 6px; font: 400 13px/1.4 var(--body); }
+	/* similar threads have no rune, so their title is the second cell */
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]):not(:has(> td > .thread_status)) { grid-template-columns: 10px minmax(0, 1fr) auto auto; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]):not(:has(> td > .thread_status)) > td:nth-child(1) { display: none; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]):not(:has(> td > .thread_status)) > td:nth-child(2) { display: block; grid-area: 1 / 2 / 2 / 3; padding: 12px 8px 2px 6px; }
+	table.tborder tr:has(> td > a[onclick*="whoPosted"]):not(:has(> td > .thread_status)) > td:nth-child(3) { display: block; grid-area: 2 / 2 / 3 / 4; padding: 0 8px 1px 6px; font-size: 13px; text-align: left; }
+
+	/* private messages: the subject, then who and when */
+	table.tborder:has(> tbody > tr > td > a[href*="pmid="]), table.tborder:has(> tbody > tr > td > a[href*="pmid="]) > tbody, table.tborder:has(> tbody > tr > td > a[href*="pmid="]) > tbody > tr, table.tborder:has(> tbody > tr > td > a[href*="pmid="]) > tbody > tr > td { display: block; width: auto; }
+	table.tborder:has(> tbody > tr > td > a[href*="pmid="]) > tbody > tr > td.tcat:not(:has(input)):not(:only-child) { display: none; }
+	table.tborder:has(> tbody > tr > td > a[href*="pmid="]) > tbody > tr > td.tcat:has(input) { padding: 6px 14px; text-align: right; }
+	table.tborder:has(> tbody > tr > td > a[href*="pmid="]) td.thead:has(> .float_right) { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
+	table.tborder:has(> tbody > tr > td > a[href*="pmid="]) td.thead > .float_right { float: none; }
+	/* the picture code sits under its note, and the short "please wait" page uses the width */
+	fieldset table:has(#captcha_img) > tbody > tr > td:not([style*="none"]) { display: block; }
+	body > br + div[align="center"][style*="auto auto"] { width: 88% !important; }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) { display: grid; grid-template-columns: 40px auto minmax(0, 1fr) auto; align-items: baseline; border-top: 1px solid var(--line); }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) > td { padding: 0 6px; border: 0; box-shadow: none; background: none; }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) > td:nth-child(1) { grid-area: 1 / 1 / 2 / 2; padding: 12px 0 0 12px; }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) > td:nth-child(2) { grid-area: 2 / 1 / 3 / 2; padding-left: 12px; }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) > td:nth-child(3) { grid-area: 1 / 2 / 2 / 4; padding-top: 12px; overflow-wrap: anywhere; }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) > td:nth-child(4) { grid-area: 2 / 2 / 3 / 3; padding-bottom: 12px; font-size: 13px; }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) > td:nth-child(5) { grid-area: 2 / 3 / 3 / 4; padding-bottom: 12px; text-align: left; color: var(--soft); }
+	#content table.tborder > tbody > tr:has(> td > a[href*="pmid="]) > td:nth-child(6) { grid-area: 1 / 4 / 3 / 5; align-self: center; padding-right: 14px; }
+
+	/* the member list keeps the picture, the name and the post count */
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]), table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody, table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr > .thead { display: block; width: auto; }
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr:has(> .thead) { display: block; }
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr > .thead { display: flex; flex-direction: column-reverse; gap: 4px; }
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr > .thead > .float_right { float: none; margin: 0 -5px; line-height: 2; }
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr:not(:has(> .thead, > td[colspan])) { display: grid; grid-template-columns: 84px minmax(0, 1fr) 64px; }
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr:not(:has(> .thead, > td[colspan])) > td { width: auto; overflow-wrap: anywhere; }
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr:not(:has(> .thead, > td[colspan])) > td:is(:nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7)) { display: none; }
+	table.tborder:has(> tbody > tr > td.tcat a[href*="sort=regdate"]) > tbody > tr > td:nth-child(1) img { width: 60px; height: 60px; object-fit: cover; }
+
+	/* posts */
+	.post .post_author div.author_statistics { margin-left: 0; text-align: left; }
+	#container .post .post_author { padding: 12px 14px; }
+	#container .post.classic .post_author, #container .post.classic .post_content { float: none; box-sizing: border-box; width: auto; margin: 0; padding: 14px; }
+	.rc-level { margin-left: 0; }
+	td:has(> .largetext) { overflow-wrap: anywhere; }
+
+	/* header, front page and footer */
+	.rc-side { grid-template-columns: minmax(0, 1fr); }
+	#container #logo ul.top_links { margin-left: -9px; font-size: 15px; }
+	#container #header #logo ul.menu li a { min-height: 40px; padding: 0 9px; }
+	#container #search { display: none; }
+	.forum_legend { display: grid; grid-template-columns: 26px 1fr 26px 1fr; }
+	.forum_legend dd { margin-right: 0; }
+	#container #panel { margin-top: -18px; }
+	.rc-banner { background-position: 0 0, 45% 78%; background-size: auto, auto 330px; }
+	.rc-page-index .rc-banner { background-position: 0 0, 88% 50%; background-size: auto, cover; }
+	.rc-page-index .rc-banner { min-height: 280px; }
+	.rc-page-index .rc-brand img { width: 118px; height: 118px; }
+	.rc-brand img { width: 74px; height: 74px; }
+	.rc-vista { background-position: 0 0, left bottom; }
+}
+@media (max-width: 640px) {
+	#receivedrequests, #sentrequests { display: block; width: auto !important; margin-bottom: 12px; }
+	/* the calendar's week fits a phone: weekday initials, shorter days, and a gold dot for each event */
+	td.tcat[width="14%"] { padding-left: 0; padding-right: 0; font-size: 0; }
+	td.tcat[width="14%"]::first-letter { font-size: 13px; }
+	#content td[style*="100px"] { height: 64px !important; padding: 8px 5px; }
+	#content td[style*="100px"] > .clear { font-size: 0; line-height: 0; }
+	#content td[style*="100px"] > .clear br { display: none; }
+	#content td[style*="100px"] > .clear a { display: inline-block; width: 100%; height: 24px; background: radial-gradient(circle, var(--gold) 5px, rgba(230, 185, 79, 0) 6px); font-size: 0; }
+	/* the smilies are in the editor's own toolbar, so the side box is left out on a phone */
+	#content div:has(> table.tborder > tbody > tr > td > #clickable_smilies), #content table.tborder:has(> tbody > tr > td > #clickable_smilies) { display: none; }
+	/* registration: each label sits above its own field */
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody { display: grid; grid-template-columns: minmax(0, 1fr); }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr { display: contents; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr > td { grid-column: 1; width: auto; margin: 0; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(3) > td:nth-child(1) { order: 1; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(4) > td:nth-child(1) { order: 2; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(3) > td:nth-child(2) { order: 3; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(4) > td:nth-child(2) { order: 4; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(6) > td:nth-child(1) { order: 5; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(7) > td:nth-child(1) { order: 6; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(6) > td:nth-child(2) { order: 7; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(7) > td:nth-child(2) { order: 8; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(5) > td { order: 4; }
+	#content form[action*="member.php"] table:has(> tbody > tr > td[valign="top"][width="50%"] + td[valign="top"][width="50%"]) > tbody > tr:nth-child(8) > td { order: 8; }
+	/* the search page keeps each column together: keyword and forums first, then the rest */
+	#content form[action*="search.php"] > table.tborder > tbody { display: flex; flex-direction: column; }
+	#content form[action*="search.php"] > table.tborder > tbody > tr { display: contents; }
+	#content form[action*="search.php"] > table.tborder > tbody > tr > td:nth-child(2) { order: 2; }
+}
+@media (max-width: 520px) {
+	.tborder td.trow1, .tborder td.trow2, .tborder td.tcat { padding-left: 10px; padding-right: 10px; }
+	table.tborder:has(> tbody > tr > td > .forum_status) > tbody > tr:has(.forum_status) > td:last-child, .rc-cat tr > td.tcat:last-child:not(:first-child), table.tborder:not(.rc-cat):has(> tbody > tr > td > .forum_status) > tbody > tr > td.tcat:last-child:not(:first-child) { display: none; }
+	.rc-cat { --strip: linear-gradient(90deg, #1d3440 50%, rgba(29, 52, 64, .8) 68%, rgba(19, 34, 43, 0) 96%); }
+	.rc-cat > thead > tr > .thead { font-size: 19px; }
+	.rc-cat > thead .smalltext { max-width: 68%; }
+}
+@media (max-width: 380px) {
+	/* the smallest phones: tighter cells where every column has to stay */
+	.rc-page-showteam #content td, #content .tfixed:has(.pollbar) td:not(.thead) { padding-left: 5px; padding-right: 5px; }
+	.rc-page-showteam #container .postbit_buttons > a { padding-left: 7px !important; padding-right: 7px !important; }
+}
+@media print {
+	:root { --abyss: #fff; --slate: #fff; --slate-up: #fff; --well: #fff; --line: #999; --edge: #999; --text: #111; --soft: #444; --gold: #111; --gold-lit: #111; --rune: #111; --bronze: #999; color-scheme: light; }
+	body, #container, #content, .tborder, .thead, .tcat, .trow1, .trow2, .tfoot, #container .post, #container .post .post_author, blockquote { background: #fff !important; color: #111; text-shadow: none; box-shadow: none; }
+	.tborder { border: 1px solid #999; border-image: none; }
+	#content * { color: #111 !important; text-shadow: none; }
+	.codeblock code { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+	#header, #footer, #panel, .rc-side, .rc-vista, .post_controls, #quick_reply_form, .pm_alert, .red_alert, .expcolimage, .expander, .button, .thread_tools, .forum_legend, #debug, #content input, #content select { display: none !important; }
+}

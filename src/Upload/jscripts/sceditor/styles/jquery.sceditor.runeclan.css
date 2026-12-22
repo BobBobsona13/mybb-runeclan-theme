@@ -1,0 +1,8 @@
+/* RuneClan for MyBB, by Beyondchat Team: what you type in the editor, on slate */
+@import url(jquery.sceditor.mybb.css);
+html, body, p, code:before, table { background: #0b151b; color: #e9e1cc; }
+@font-face { font-family: Mulish; src: url(../../../images/runeclan/fonts/mulish.ttf) format("truetype"); font-weight: 200 1000; font-display: swap; }
+body { font: 16px/1.6 Mulish, "Segoe UI", system-ui, sans-serif; }
+a { color: #86d6ec; }
+code, blockquote { border-color: #2a404c !important; background: #13222b !important; color: #e9e1cc !important; }
+code:before { border-color: #2a404c; background: none; }

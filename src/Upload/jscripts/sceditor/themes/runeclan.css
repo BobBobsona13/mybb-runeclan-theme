@@ -1,0 +1,26 @@
+/* RuneClan for MyBB, by Beyondchat Team: MyBB's editor toolbar on slate */
+@import url(mybb.css);
+.sceditor-container { border: 1px solid #456070; border-radius: 3px; background: #0b151b; color: #e9e1cc; }
+div.sceditor-toolbar { border-bottom: 1px solid #2a404c; background: #1b303b; }
+div.sceditor-group { border: 1px solid #2a404c; border-bottom-color: #2a404c; background: #13222b; }
+.sceditor-button:hover, .sceditor-button.active, .sceditor-button:active { background: #3a5563; box-shadow: none; }
+.sceditor-container textarea, .sceditor-container textarea:focus { background: #0b151b; color: #e9e1cc; outline: 0; }
+div.sceditor-dropdown { border: 1px solid #8a6a2b; background: #13222b; color: #e9e1cc; }
+div.sceditor-dropdown a, div.sceditor-dropdown a:link, div.sceditor-dropdown label { color: #e9e1cc; }
+div.sceditor-dropdown a:hover { background: #2a4552; color: #ffe08f; }
+div.sceditor-dropdown input.button { background: linear-gradient(#486878, #2a4350 48%, #1f3541 52%, #26404d); color: #fff6dd; }
+div.sceditor-dropdown input:not(.button), div.sceditor-dropdown textarea { border: 1px solid #456070; background: #0b151b; color: #e9e1cc; }
+.sceditor-more { border-top-color: #345061; }
+.sceditor-color-option { border-color: #13222b; }
+div.sceditor-dropdown input.button { border-color: #16262f; }
+div.sceditor-grip { opacity: .6; }
+/* the black letter and line icons turn light; the coloured ones stay as they are */
+.sceditor-button:is(.sceditor-button-bold, .sceditor-button-italic, .sceditor-button-underline, .sceditor-button-strike, .sceditor-button-left, .sceditor-button-center, .sceditor-button-right, .sceditor-button-justify, .sceditor-button-subscript, .sceditor-button-superscript, .sceditor-button-bulletlist, .sceditor-button-orderedlist, .sceditor-button-font, .sceditor-button-size) div { filter: invert(1) hue-rotate(180deg) brightness(1.15); }
+.sceditor-button.disabled div { opacity: .5; }
+.sceditor-button, .sceditor-button:hover, .sceditor-button.active { border-color: transparent; }
+.sceditor-container iframe { background: #0b151b; }
+@media (max-width: 640px) {
+	/* the boxes the toolbar opens stay on the screen */
+	div.sceditor-dropdown { box-sizing: border-box; left: 4px !important; max-width: calc(100% - 8px); }
+	div.sceditor-dropdown input:not(.button), div.sceditor-dropdown textarea { box-sizing: border-box; max-width: 100%; }
+}

@@ -1,0 +1,59 @@
+<html>
+<head>
+<title>{$mybb->settings['bbname']}</title>
+{$headerinclude}
+<script type="text/javascript">
+<!--
+	lang.no_new_posts = "{$lang->no_new_posts}";
+	lang.click_mark_read = "{$lang->click_mark_read}";
+// -->
+</script>
+</head>
+<body>
+{$header}
+<div class="rc-index">
+<div class="rc-main">
+{$forums}
+<dl class="forum_legend smalltext">
+	<dt><span class="forum_status forum_on" title="{$lang->new_posts}"></span></dt>
+	<dd>{$lang->new_posts}</dd>
+
+	<dt><span class="forum_status forum_off" title="{$lang->no_new_posts}"></span></dt>
+	<dd>{$lang->no_new_posts}</dd>
+
+	<dt><span class="forum_status forum_offclose" title="{$lang->forum_closed}"></span></dt>
+	<dd>{$lang->forum_closed}</dd>
+
+	<dt><span class="forum_status forum_offlink" title="{$lang->forum_redirect}"></span></dt>
+	<dd>{$lang->forum_redirect}</dd>
+</dl>
+</div>
+<div class="rc-side">
+<div class="rc-hall">
+	<div class="rc-hall-art" aria-hidden="true"></div>
+	<div class="rc-hall-text rc-guest">
+		<h2>Join the clan</h2>
+		<p>The gate is open. Make an account, introduce yourself and find a team.</p>
+		<a class="button" href="{$mybb->settings['bburl']}/member.php?action=register">{$lang->welcome_register}</a>
+	</div>
+	<div class="rc-hall-text rc-member">
+		<h2>Clan hall</h2>
+		<p>Catch up on what the clan has posted today.</p>
+		<a class="button" href="{$mybb->settings['bburl']}/search.php?action=getdaily">{$lang->welcome_todaysposts}</a>
+	</div>
+</div>
+<div class="tborder rc-crowns">
+	<div class="thead"><strong>Crowns</strong></div>
+	<ul>
+		<li><i class="rc-crown rc-crown-gold"></i> Clan leaders</li>
+		<li><i class="rc-crown rc-crown-silver"></i> Moderators</li>
+		<li><i class="rc-crown rc-crown-sapphire"></i><i class="rc-crown rc-crown-emerald"></i><i class="rc-crown rc-crown-ruby"></i><i class="rc-crown rc-crown-diamond"></i> Donators</li>
+	</ul>
+</div>
+{$boardstats}
+</div>
+</div>
+<br class="clear" />
+{$footer}
+</body>
+</html>
